@@ -22,7 +22,7 @@ def load_data():
 
 
 
-def train_test_spit(X,y,test_percentage:float=0.2, seed: int = 42):
+def train_test_split(X,y,test_percentage:float=0.2, seed: int = 42):
 
     rng = np.random.default_rng(seed)
     n_samples = len(X)
@@ -67,13 +67,6 @@ def compute_cost(X, y,theta):
     if errors.size == 0:
         raise ValueError("Cannot compute cost for an empty dataset.")
     return float(np.mean(errors**2) / 2)
-
-
-def compute_gradients(X, y):
-    X_stacked = np.column_stack((X, np.ones_like(X)))
-    W = np.zeros_like(len(X) - 1)
-    bias = 0.0
-    theta = np.column_stack([W,bias])
 
 
 

@@ -1,4 +1,4 @@
-from polynomial_regression.utils import load_data,train_test_spit
+from polynomial_regression.utils import load_data,train_test_split
 import numpy as np
 
 def test_load_data():
@@ -22,7 +22,7 @@ def test_split_data():
     X = np.arange(100).reshape(100, 1)
     y = np.arange(100).reshape(100, 1)
 
-    X_train, X_test, y_train, y_test = train_test_spit(X, y, test_percentage=0.2)
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_percentage=0.2)
 
     # Check total rows are preserved
     assert len(X_train) + len(X_test) == len(X)
