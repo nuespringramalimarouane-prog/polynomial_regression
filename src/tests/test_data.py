@@ -1,4 +1,4 @@
-from polynomial_regression.utils import load_data
+from polynomial_regression.utils import load_data,train_test_spit
 import numpy as np
 
 def test_load_data():
@@ -15,3 +15,19 @@ def test_load_data():
     # 3. Ensure no missing values (NaNs)
     assert not np.isnan(X).any()
     assert not np.isnan(y).any()
+
+
+
+def test_split_data():
+    X = np.arange(100).reshape(100, 1)
+    y = np.arange(100).reshape(100, 1)
+
+    X_train, X_test, y_train, y_test = train_test_spit(X, y, test_percentage=0.2)
+
+    # Check total rows are preserved
+    assert len(X_train) + len(X_test) == len(X)
+    assert len(y_train) + len(y_test) == len(y)
+
+    # Check exact 80/20 split sizes
+    assert len(X_test) == 20
+    assert len(X_train) == 80
