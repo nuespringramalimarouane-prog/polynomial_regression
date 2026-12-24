@@ -1,5 +1,7 @@
-from polynomial_regression.utils import load_data,train_test_split
 import numpy as np
+
+from polynomial_regression.utils import load_data, train_test_split
+
 
 def test_load_data():
     X, y = load_data()
@@ -15,7 +17,6 @@ def test_load_data():
     # 3. Ensure no missing values (NaNs)
     assert not np.isnan(X).any()
     assert not np.isnan(y).any()
-
 
 
 def test_split_data():
